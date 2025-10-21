@@ -1,0 +1,284 @@
+:root {
+    --flexbox-width: auto;
+}
+
+html, body {
+    overflow: hidden;
+    max-width: 486px;
+}
+
+.wrapper {
+    display: flex;
+    min-height: 500px;
+    max-height: 500px;
+    min-width: var(--flexbox-width);
+    flex-shrink: 1;
+}
+
+.board {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; 
+    align-items: center; 
+    gap: 20px;
+}
+
+.X, .O {
+    font-size: 150px;
+    font-family: sans-serif;
+    margin: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: default;
+}
+
+.square:nth-child(3n-2){
+    flex-shrink: 1;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    align-content: center;
+    border-bottom: 10px solid black;
+    border-right: 10px solid black;
+    width: 150px;
+    height: calc(500px / 3);
+}
+
+.square:nth-child(3n-1){
+    flex-shrink: 1;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    align-content: center;
+    border-bottom: 10px solid black;
+    border-right: 10px solid black;
+    width: 150px;
+    height: calc(500px / 3);
+}
+
+.square:nth-child(3n){
+    flex-shrink: 1;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    align-content: center;
+    border-bottom: 10px solid black;
+    border-right: 10px solid black;
+    width: 150px;
+    height: calc(500px / 3);
+}
+
+.square {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.col-two {
+    transform: translate(100%, -300%);
+}
+
+.col-three {
+    transform: translate(200%, -600%);
+    border-right: hidden;
+}
+
+#square-one-X {
+    transform: translate(-140px, -5px);
+    visibility: hidden;
+}
+
+#square-one-O {
+    transform: translate(-270px, -5px);
+    visibility: hidden;
+}
+
+#square-two-X {
+    transform: translate(17px, -185px);
+    visibility: hidden;
+}
+
+#square-two-O {
+    transform: translate(-113px, -182px);
+    visibility: hidden;
+}
+
+#square-three-X {
+    transform: translate(177px, -367px);
+    visibility: hidden;
+}
+
+#square-three-O {
+    transform: translate(50px, -364px);
+    visibility: hidden;
+}
+
+#square-four-X {
+    transform: translate(-140px, -377px);
+    visibility: hidden;
+}
+
+#square-four-O {
+    transform: translate(-270px, -375px);
+    visibility: hidden;
+}
+
+#square-five-X {
+    transform: translate(17px, -560px);
+    visibility: hidden;
+}
+
+#square-five-O {
+    transform: translate(-113px, -558px);
+    visibility: hidden;
+}
+
+#square-six-X {
+    transform: translate(177px, -741px);
+    visibility: hidden;
+}
+
+#square-six-O {
+    transform: translate(50px, -739px);
+    visibility: hidden;
+}
+
+#square-seven-X {
+    transform: translate(-140px, -757px);
+    visibility: hidden;
+}
+
+#square-seven-O {
+    transform: translate(-270px, -755px);
+    visibility: hidden;
+}
+
+#square-eight-X {
+    transform: translate(17px, -935px);
+    visibility: hidden;
+}
+
+#square-eight-O {
+    transform: translate(-113px, -933px);
+    visibility: hidden;
+}
+
+#square-nine-X {
+    transform: translate(177px, -1115px);
+    visibility: hidden;
+}
+
+#square-nine-O {
+    transform: translate(50px, -1113px);
+    visibility: hidden;
+}
+
+.line {
+    display: flex;
+    flex-direction: column;
+    background-color: #ff0000;
+}
+
+.hr {
+    width: 480px;
+    height: 35px;
+    position: relative;
+    right: 420px;
+}
+
+.vr, .diag {
+    width: 35px;
+    clip-path: inset(0 0 100% 0);
+    position: relative;
+}
+
+.vr {
+    height: 480px;
+    bottom: 90px;
+}
+
+.diag {
+    height: 600px;
+    bottom: 1595px;
+}
+
+.row-1 {
+    top: 70px;
+    animation: hr-anim 1s linear 0s 1 normal none;
+    animation-play-state: paused;
+}
+
+.row-2 {
+    top: 210px;
+    animation: hr-anim 1s linear 0s 1 normal none;
+    animation-play-state: paused;
+}
+
+.row-3 {
+    top: 345px;
+    animation: hr-anim 1s linear 0s 1 normal none;
+    animation-play-state: paused;
+}
+
+.col-1 {
+    right: 354px;
+    animation: vr-anim 1s linear 0s 1 normal forwards;
+    animation-play-state: paused;
+}
+
+.col-2 {
+    right: 197px;
+    bottom: 566px;
+    animation: vr-anim 1s linear 0s 1 normal forwards;
+    animation-play-state: paused;
+}
+
+.col-3 {
+    right: 37px;
+    bottom: 1042px;
+    animation: vr-anim 1s linear 0s 1 normal forwards;
+    animation-play-state: paused;
+}
+
+.diag-1 {
+    right: 200px;
+    transform: rotateZ(-40deg);
+    animation: diag-anim 1s linear 0s 1 normal forwards;
+    animation-play-state: paused;
+}
+
+.diag-2 {
+    bottom: 2190px;
+    right: 200px;
+    transform: rotateZ(41deg);
+    animation: diag-anim 1s linear 0s 1 normal forwards;
+    animation-play-state: paused;
+}
+
+@keyframes hr-anim {
+    0% {
+        width: 0;
+    }
+    100% {
+        width: 480px;
+    }
+}
+
+@keyframes vr-anim {
+    0% {
+        clip-path: inset(0 0 100% 0);
+    }
+    100% {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes diag-anim {
+    0% {
+        clip-path: inset(0 0 100% 0);
+    }
+    100% {
+        clip-path: inset(0 0 0 0);
+    }
+}
